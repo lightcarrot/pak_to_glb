@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+x64/
+*.pdb
+*.ilk
+*.obj
+*.iobj
+*.ipdb
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+
+# The app's own settings file (written next to the exe)
+pak_to_glb.ini
+
+# Converted files and test data
+*.glb
+*.pak

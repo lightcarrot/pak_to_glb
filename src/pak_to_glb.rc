@@ -1,0 +1,31 @@
+#include <winres.h>
+#include "Version.h"
+
+1 ICON "..\\res\\pak_to_glb.ico"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    PAK_TO_GLB_VERSION_MAJOR, PAK_TO_GLB_VERSION_MINOR, PAK_TO_GLB_VERSION_PATCH, 0
+ PRODUCTVERSION PAK_TO_GLB_VERSION_MAJOR, PAK_TO_GLB_VERSION_MINOR, PAK_TO_GLB_VERSION_PATCH, 0
+ FILEFLAGSMASK  0x3fL
+ FILEFLAGS      0x0L
+ FILEOS         VOS_NT_WINDOWS32
+ FILETYPE       VFT_APP
+ FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "Pak to GLB - weapon mod paks to glTF"
+      VALUE "FileVersion", PAK_TO_GLB_VERSION_STRING
+      VALUE "InternalName", "pak_to_glb"
+      VALUE "OriginalFilename", "pak_to_glb.exe"
+      VALUE "ProductName", "Pak to GLB"
+      VALUE "ProductVersion", PAK_TO_GLB_VERSION_STRING
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

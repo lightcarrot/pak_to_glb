@@ -1,0 +1,41 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write  # Publishing a release on a v* tag
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (Release x64)
+        shell: pwsh
+        run: ./tools/build.ps1 -Config Release
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item bin/Release/pak_to_glb.exe dist/
+          Copy-Item README.md, THIRD_PARTY_NOTICES.md dist/
+          Compress-Archive -Path dist/* -DestinationPath pak_to_glb-win64.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pak_to_glb-win64
+          path: pak_to_glb-win64.zip
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: pak_to_glb-win64.zip
+          generate_release_notes: true

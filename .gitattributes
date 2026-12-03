@@ -1,0 +1,8 @@
+* text=auto
+
+*.png binary
+*.ico binary
+
+# Vendored code: not shown in diffs or language stats
+third_party/** linguist-vendored -diff
+fonts/MotionFontData.h linguist-generated -diff
