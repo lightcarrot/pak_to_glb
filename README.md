@@ -20,8 +20,8 @@ which in-game weapon each one replaces.
 
 ## Download
 
-Get `pak_to_glb-win64.zip` from [Releases](../../releases) (or the latest build's artifact under Actions). It is a
-single exe; nothing to install.
+Get the zip from [Releases](../../releases), unzip it and run `pak_to_glb.exe`. It is a single exe for Windows 10/11
+x64; nothing to install.
 
 ## Build
 

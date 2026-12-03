@@ -26,16 +26,18 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item bin/Release/pak_to_glb.exe dist/
           Copy-Item README.md, THIRD_PARTY_NOTICES.md dist/
-          Compress-Archive -Path dist/* -DestinationPath pak_to_glb-win64.zip -Force
+          $name = if ('${{ github.ref_type }}' -eq 'tag') { 'pak_to_glb-${{ github.ref_name }}-win64.zip'.Replace('-v', '-') } else { 'pak_to_glb-win64.zip' }
+          Compress-Archive -Path dist/* -DestinationPath $name -Force
+          "ZIP=$name" >> $env:GITHUB_ENV
 
       - uses: actions/upload-artifact@v4
         with:
           name: pak_to_glb-win64
-          path: pak_to_glb-win64.zip
+          path: ${{ env.ZIP }}
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: pak_to_glb-win64.zip
+          files: ${{ env.ZIP }}
           generate_release_notes: true
